@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "ff2a1441b6a6c84c2c6b9949440f41a16b7caa4fe50bbec7377df2283d3b60e4",
-      "source": {
-        "revision": "6b6359066ab28c0142ba79c4704cead2d043d37b",
-        "path": "README.md",
-        "sha256": "bc1deda30b092964cfd63e841fcb28daff08928615e62b4d531512512869d1d5",
-        "authors": [
-          "Jin Akiyama",
-          "Geoffrey Exoo",
-          "Frank Harary"
-        ],
-        "locator": "Akiyama, Exoo and Harary, Mathematica Slovaca 30(4), 1980, Section 6, item I, printed p. 415. For the equivalent general upper bound, see Ferber, Fox and Jain, arXiv:1809.04716v1, Section 1, Conjecture 1.1 and Remark 1.2, printed p. 2.",
-        "prior_credit": "Akiyama, Exoo and Harary posed the regular-graph conjecture and established the cubic and four-regular cases. The degree-five and degree-six results are discussed by Alon, who credits Enomoto, Péroche and Tomasta. Enomoto and Péroche settled degree eight, and Guldan settled degree ten. Alon proved the asymptotic form. Later bounds and random-graph results cover further ranges. Draganić and Krivelevich record the unrestricted conjecture as open in July 2026."
-      },
       "reading": {
         "en": {
           "statement": "Can the edge set of every such graph $G$ be partitioned into at most $\\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$ linear forests, with each edge in exactly one forest? Equivalently, writing $\\operatorname{la}(G)$ for the minimum number of forests in such a partition, is\n\n$$\\operatorname{la}(G)\\le \\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$$\n\nalways true? When $G$ has no edges, the empty partition gives $\\operatorname{la}(G)=0$.",
@@ -37,7 +23,45 @@
           "title": "线性荫度猜想",
           "value": "这个上界追问任意有限简单图的边集能用多少组不相交的路径分解。对正度数的正则图，边数给出的下界达到猜想预测的数值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "有顶点的无边图与空顶点图的最大度均为零，取 k 为零。单边图需一个森林。三角形最大度为二且含环，取一条二边路径与剩余一条边可达到上界二，也见证不能普遍把偶数度上界降一。",
+        "correspondence": {
+          "conclusion": "存在自然数 k 及同一顶点集上的 k 个生成线性森林，原图边和森林中出现一次的边完全一致。最大度为 Δ 时，自然数除法 (Δ + 2) / 2 给出原式向上取整后的界。",
+          "correspondence": "原图的线性森林可通过补孤点表示成生成子图，有限无环且度至多二刻画路径分支。每条边的唯一归属产生划分。有界分解的存在性等价于最小可行森林数不超过同一界。",
+          "definitions": "线性森林是连通分支均为路径的森林，孤立顶点视作零长路径。线性荫度是边集的线性森林划分所用森林的最小个数。原刊第 2 节所用的覆盖定义给出同一最小值，因为可从多次覆盖的边中保留一个归属。",
+          "hypotheses": "有限无向简单图可在一个有限类型上重标顶点并取可判定邻接。图可以不连通，也可含孤立顶点。正则等式归约只在有边图上使用，故所用正则度为正。",
+          "reviewer": "site-review-PPAyYNgXhIRK-NStG-zfAP68x_iiZUn7FJnxlqqM768",
+          "scope": "目标覆盖任意有限无向简单图。无边图直接处理。有边图的一般上界与正度数正则图等式互推。无穷图扩展、分数或列表变体以及随机图上的概率结论均有各自的额外结构。",
+          "source_statement": "1980 年原刊第 6 节第 I 项、印刷第 415 页猜想正则图的线性荫度等于花括号所示的向上取整。2018 年固定 v1 第 2 页猜想 1.1 陈述一般图的同值上界，注 1.2 说明其正则图归约。"
+        },
+        "dependencies": "目标依托 Mathlib 的 SimpleGraph、Fintype、DecidableRel、maxDegree、IsAcyclic、neighborSet 的集合基数及唯一存在量词。来源对照另外用到有限森林路径刻画、握手定理及把图嵌入同最大度正则超图的构造。",
+        "domains": "V 遍历 Type 层的 Fintype，所有有限图可经有限编号落在这一层。SimpleGraph 的邻接对称且无自环，DecidableRel 可经典取得。森林以相同顶点类型上的 SimpleGraph 编号，关系 ≤ 表示邻接包含。",
+        "evidence": {
+          "audit_sha256": "65da3762c48ef5dc6fe84bf62b09a589740b3f5601f2bc1a9cf4e177b6e28f1c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "948cda7189e5194e65c5d8ef2b44fe91d1d9599849e06c804cd2d3c4dafd0a66"
+        },
+        "nonvacuity": "K4 满足有限简单图的全部假设。它有六条边而任一生成森林最多容纳三条，至少需要两个森林。两条哈密顿路径 1–2–3–4 和 3–1–4–2 的边不重合且并为 K4，给出正则上界的紧例。",
+        "preparer": "site-publication-6b6359066ab28c0142ba79c4704cead2d043d37b",
+        "reviewer": "site-review-PPAyYNgXhIRK-NStG-zfAP68x_iiZUn7FJnxlqqM768",
+        "source_sha256": "bc1deda30b092964cfd63e841fcb28daff08928615e62b4d531512512869d1d5",
+        "target_digest": "ff2a1441b6a6c84c2c6b9949440f41a16b7caa4fe50bbec7377df2283d3b60e4"
+      },
+      "source": {
+        "authors": [
+          "Jin Akiyama",
+          "Geoffrey Exoo",
+          "Frank Harary"
+        ],
+        "locator": "Akiyama, Exoo and Harary, Mathematica Slovaca 30(4), 1980, Section 6, item I, printed p. 415. For the equivalent general upper bound, see Ferber, Fox and Jain, arXiv:1809.04716v1, Section 1, Conjecture 1.1 and Remark 1.2, printed p. 2.",
+        "path": "README.md",
+        "prior_credit": "Akiyama, Exoo and Harary posed the regular-graph conjecture and established the cubic and four-regular cases. The degree-five and degree-six results are discussed by Alon, who credits Enomoto, Péroche and Tomasta. Enomoto and Péroche settled degree eight, and Guldan settled degree ten. Alon proved the asymptotic form. Later bounds and random-graph results cover further ranges. Draganić and Krivelevich record the unrestricted conjecture as open in July 2026.",
+        "revision": "6b6359066ab28c0142ba79c4704cead2d043d37b",
+        "sha256": "bc1deda30b092964cfd63e841fcb28daff08928615e62b4d531512512869d1d5"
+      },
+      "state": "ready",
+      "target_digest": "ff2a1441b6a6c84c2c6b9949440f41a16b7caa4fe50bbec7377df2283d3b60e4"
     }
   }
 }
