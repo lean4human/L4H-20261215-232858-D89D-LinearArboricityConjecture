@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "ff2a1441b6a6c84c2c6b9949440f41a16b7caa4fe50bbec7377df2283d3b60e4",
       "source": {
-        "revision": "58b818bb2002a82806d0a5583b3915026fae9002",
+        "revision": "6b6359066ab28c0142ba79c4704cead2d043d37b",
         "path": "README.md",
-        "sha256": "3080e400a2ed19431db3d5e434da6d714bd82d4c74efbb765c57367dd1318175",
+        "sha256": "bc1deda30b092964cfd63e841fcb28daff08928615e62b4d531512512869d1d5",
         "authors": [
           "Jin Akiyama",
           "Geoffrey Exoo",
