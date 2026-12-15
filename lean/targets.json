@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-232858-D89D-LinearArboricityConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "ff2a1441b6a6c84c2c6b9949440f41a16b7caa4fe50bbec7377df2283d3b60e4",
+      "source": {
+        "revision": "58b818bb2002a82806d0a5583b3915026fae9002",
+        "path": "README.md",
+        "sha256": "3080e400a2ed19431db3d5e434da6d714bd82d4c74efbb765c57367dd1318175",
+        "authors": [
+          "Jin Akiyama",
+          "Geoffrey Exoo",
+          "Frank Harary"
+        ],
+        "locator": "Akiyama, Exoo and Harary, Mathematica Slovaca 30(4), 1980, Section 6, item I, printed p. 415. For the equivalent general upper bound, see Ferber, Fox and Jain, arXiv:1809.04716v1, Section 1, Conjecture 1.1 and Remark 1.2, printed p. 2.",
+        "prior_credit": "Akiyama, Exoo and Harary posed the regular-graph conjecture and established the cubic and four-regular cases. The degree-five and degree-six results are discussed by Alon, who credits Enomoto, Péroche and Tomasta. Enomoto and Péroche settled degree eight, and Guldan settled degree ten. Alon proved the asymptotic form. Later bounds and random-graph results cover further ranges. Draganić and Krivelevich record the unrestricted conjecture as open in July 2026."
+      },
+      "reading": {
+        "en": {
+          "statement": "Can the edge set of every such graph $G$ be partitioned into at most $\\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$ linear forests, with each edge in exactly one forest? Equivalently, writing $\\operatorname{la}(G)$ for the minimum number of forests in such a partition, is\n\n$$\\operatorname{la}(G)\\le \\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$$\n\nalways true? When $G$ has no edges, the empty partition gives $\\operatorname{la}(G)=0$.",
+          "title": "Linear Arboricity Conjecture",
+          "value": "The bound asks how few families of disjoint paths are needed to partition the edges of any finite simple graph. For positive-degree regular graphs, counting edges shows that the proposed bound would be sharp."
+        },
+        "zh": {
+          "statement": "每个这样的图 $G$ 的边集能否分解成至多 $\\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$ 个线性森林，使每条边恰好属于其中一个森林？等价地，记 $\\operatorname{la}(G)$ 为这种分解所需森林的最少个数，猜想等价于下式对所有这类图成立。\n\n$$\\operatorname{la}(G)\\le \\left\\lceil \\frac{\\Delta(G)+1}{2}\\right\\rceil$$\n\n无边图可取空分解，此时 $\\operatorname{la}(G)=0$。",
+          "title": "线性荫度猜想",
+          "value": "这个上界追问任意有限简单图的边集能用多少组不相交的路径分解。对正度数的正则图，边数给出的下界达到猜想预测的数值。"
+        }
+      }
+    }
+  }
 }
